@@ -1,24 +1,16 @@
-package com.example.twitterfalso.ui
+package com.example.twitterfalso.ui.screens.home
 
 import androidx.compose.foundation.Image
-import androidx.compose.foundation.border
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -27,6 +19,8 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.twitterfalso.R
+import com.example.twitterfalso.ui.screens.home.components.ExternalLogo
+import com.example.twitterfalso.ui.screens.home.components.MensajeBienvenida
 import com.example.twitterfalso.ui.utils.AppButton
 import com.example.twitterfalso.ui.utils.BackgroundImage
 import com.example.twitterfalso.ui.utils.LogoApp
@@ -37,68 +31,9 @@ import com.example.twitterfalso.ui.utils.LogoApp
 //Los componentes que no son de primer nivel usan Modifier
 
 //sp vs dp
-@Composable
-fun MensajeBienvenida(
-    nombre: String,
-    modifier: Modifier = Modifier
-) {
-    Text(
-        stringResource(R.string.bienvenido_a) + " ${nombre}",
-        fontSize = 24.sp,
-        fontWeight = FontWeight.Bold,
-        color = colorResource(R.color.blue_twitter),
-        modifier = modifier
-    )
-}
-
-@Composable
-@Preview(showBackground = true)
-fun MensajeBienvenidaPreview() {
-    MensajeBienvenida(stringResource(R.string.app_name))
-}
-
-/*@Composable
-@Preview(showBackground = true)
-fun MensajeBienvenidaPreview2() {
-    MensajeBienvenida("Facebook")
-}*/
-
-
-@Composable
-@Preview(showBackground = true)
-fun LogoAppPreview() {
-    LogoApp()
-}
 
 
 
-@Composable
-@Preview(showBackground = true)
-fun AppButtonPreview() {
-    AppButton(stringResource(R.string.iniciar_sesion))
-}
-
-@Composable
-fun ExternalLogo(
-    idImage: Int,
-    description: String,
-    modifier: Modifier = Modifier
-){
-    Image(
-        painter = painterResource(idImage),
-        contentDescription = description,
-        modifier = modifier
-            .padding(8.dp)
-            .height(40.dp)
-            .width(40.dp)
-    )
-}
-
-@Composable
-@Preview(showBackground = true)
-fun ExternalLogoPreview() {
-    ExternalLogo(R.drawable.facebook_logo, stringResource(R.string.logo_facebook))
-}
 
 // row, column, box
 @Composable
@@ -132,11 +67,7 @@ fun BodyHomeScreen(
     }
 }
 
-@Composable
-@Preview(showBackground = true)
-fun BodyHomeScreenPreview() {
-    BodyHomeScreen()
-}
+
 
 @Composable
 fun HomeScreen(
@@ -146,25 +77,38 @@ fun HomeScreen(
         modifier = modifier
     ){
         BackgroundImage()
-        Column (
-            horizontalAlignment = Alignment.CenterHorizontally,
-            modifier = Modifier.fillMaxSize()
 
-        ) {
-            Spacer(modifier = Modifier.weight(1F))
-            BodyHomeScreen()
-            Spacer(modifier = Modifier.weight(1F))
+            BodyHomeScreen(modifier = Modifier.align(Alignment.Center))
             Text(
-                stringResource(R.string.twitter_all_right_reserved)
+                stringResource(R.string.twitter_all_right_reserved),
+                modifier = Modifier.align(Alignment.BottomCenter)
             )
         }
+}
 
-    }
-
+@Composable
+@Preview(showBackground = true)
+fun BodyHomeScreenPreview() {
+    BodyHomeScreen()
 }
 
 @Composable
 @Preview(showBackground = true)
 fun HomeScreenPreview() {
     HomeScreen()
+}
+
+
+@Composable
+@Preview(showBackground = true)
+fun LogoAppPreview() {
+    LogoApp()
+}
+
+
+
+@Composable
+@Preview(showBackground = true)
+fun AppButtonPreview() {
+    AppButton(stringResource(R.string.iniciar_sesion))
 }
