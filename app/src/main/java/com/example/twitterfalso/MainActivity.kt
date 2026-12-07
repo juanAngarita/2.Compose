@@ -4,7 +4,11 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+<<<<<<< Updated upstream
 import com.example.twitterfalso.ui.screens.home.HomeScreen
+=======
+import com.example.twitterfalso.ui.screens.register.RegisterScreen
+>>>>>>> Stashed changes
 
 // Donde inicia la aplicacion
 class MainActivity : ComponentActivity() {

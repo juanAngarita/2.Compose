@@ -30,16 +30,37 @@ import com.example.twitterfalso.ui.utils.LogoApp
 //3. El componente padre gana la habilidad de modificar sus hijos
 //Los componentes que no son de primer nivel usan Modifier
 
+<<<<<<< Updated upstream
 //sp vs dp
 
 
 
 
 // row, column, box
+=======
+// row, column, box
+
+@Composable
+fun HomeScreen(
+    modifier: Modifier = Modifier
+) {
+    Box(
+        modifier = modifier
+    ) {
+        BackgroundImage()
+        BodyHomeScreen(modifier = Modifier.align(Alignment.Center))
+        Text(
+            stringResource(R.string.twitter_all_right_reserved),
+            modifier = Modifier.align(Alignment.BottomCenter)
+        )
+    }
+}
+
+>>>>>>> Stashed changes
 @Composable
 fun BodyHomeScreen(
     modifier: Modifier = Modifier
-){
+) {
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
         modifier = modifier
@@ -70,6 +91,7 @@ fun BodyHomeScreen(
 
 
 @Composable
+<<<<<<< Updated upstream
 fun HomeScreen(
     modifier: Modifier = Modifier
 ){
@@ -90,10 +112,16 @@ fun HomeScreen(
 @Preview(showBackground = true)
 fun BodyHomeScreenPreview() {
     BodyHomeScreen()
+=======
+@Preview(showBackground = true)
+fun HomeScreenPreview() {
+    HomeScreen()
+>>>>>>> Stashed changes
 }
 
 @Composable
 @Preview(showBackground = true)
+<<<<<<< Updated upstream
 fun HomeScreenPreview() {
     HomeScreen()
 }
@@ -101,12 +129,17 @@ fun HomeScreenPreview() {
 
 @Composable
 @Preview(showBackground = true)
+=======
+>>>>>>> Stashed changes
 fun LogoAppPreview() {
     LogoApp()
 }
 
 
+<<<<<<< Updated upstream
 
+=======
+>>>>>>> Stashed changes
 @Composable
 @Preview(showBackground = true)
 fun AppButtonPreview() {

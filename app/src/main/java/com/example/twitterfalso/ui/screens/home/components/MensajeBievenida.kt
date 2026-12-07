@@ -10,6 +10,10 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.sp
 import com.example.twitterfalso.R
 
+<<<<<<< Updated upstream
+=======
+//sp vs dp
+>>>>>>> Stashed changes
 @Composable
 fun MensajeBienvenida(
     nombre: String,

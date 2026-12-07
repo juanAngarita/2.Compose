@@ -17,7 +17,11 @@ fun ExternalLogo(
     idImage: Int,
     description: String,
     modifier: Modifier = Modifier
+<<<<<<< Updated upstream
 ){
+=======
+) {
+>>>>>>> Stashed changes
     Image(
         painter = painterResource(idImage),
         contentDescription = description,
